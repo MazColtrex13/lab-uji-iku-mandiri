@@ -596,7 +596,7 @@ def rest_penugasan(limit: int = 100):
 # =============================================================================
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def serve_home():
-    return FileResponse(STATIC_DIR / "index.html")
+    return HTMLResponse(content=(STATIC_DIR / "index.html").read_text(encoding="utf-8"))
 
 
 @app.exception_handler(404)
