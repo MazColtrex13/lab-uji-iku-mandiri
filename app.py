@@ -16,10 +16,12 @@ Menyediakan:
     disambungkan ke `https://157-66-9-30.sslip.io/superadmin/sumber-data` (Tipe: Neo Feeder)
 """
 
+import hashlib
+import hmac
 import json
 import os
-import secrets
 import sqlite3
+import time
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -59,10 +61,32 @@ MYSQL_HOST = os.getenv("MYSQL_HOST", "127.0.0.1")
 MYSQL_PORT = int(os.getenv("MYSQL_PORT", "3306"))
 PG_HOST = os.getenv("PG_HOST", "127.0.0.1")
 PG_PORT = int(os.getenv("PG_PORT", "5432"))
-PREFER_LARAGON = os.getenv("PREFER_LARAGON", "true").lower() == "true"
+IS_VERCEL = bool(os.getenv("VERCEL"))
+PREFER_LARAGON = (not IS_VERCEL) and (os.getenv("PREFER_LARAGON", "true").lower() == "true")
+SESSION_SECRET = os.getenv("SESSION_SECRET", "datains-lab-uji-secret-key-2026")
 
-# In-memory session store (aman untuk single-instance lab)
-ACTIVE_SESSIONS = set()
+
+def create_session_token(username: str) -> str:
+    exp = str(int(time.time()) + 60 * 60 * 8)
+    payload = f"{username}|{exp}"
+    sig = hmac.new(SESSION_SECRET.encode(), payload.encode(), hashlib.sha256).hexdigest()
+    return f"{payload}|{sig}"
+
+
+def verify_session_token(token: Optional[str]) -> bool:
+    if not token:
+        return False
+    parts = token.split("|")
+    if len(parts) != 3:
+        return False
+    username, exp_str, sig = parts
+    try:
+        if int(exp_str) < int(time.time()):
+            return False
+    except ValueError:
+        return False
+    expected = hmac.new(SESSION_SECRET.encode(), f"{username}|{exp_str}".encode(), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(sig, expected)
 
 app = FastAPI(
     title="Lab Uji Sumber Data 11 IKU (Mandiri — Tanpa Docker)",
@@ -231,7 +255,7 @@ def load_json_file(filename: str) -> Dict[str, Any]:
 
 
 def check_auth(session_id: Optional[str]):
-    if not session_id or session_id not in ACTIVE_SESSIONS:
+    if not verify_session_token(session_id):
         raise HTTPException(status_code=401, detail="belum login")
 
 
@@ -261,19 +285,16 @@ def api_login(body: LoginBody, response: Response):
         return JSONResponse(status_code=400, content={"error": "Username dan password wajib diisi."})
     if u != ADMIN_USER or p != ADMIN_PASS:
         return JSONResponse(status_code=401, content={"error": "Username atau password salah."})
-    token = secrets.token_urlsafe(32)
-    ACTIVE_SESSIONS.add(token)
+    token = create_session_token(u)
     response.set_cookie(
-        key="lab_session", value=token, httponly=True, samesite="lax", max_age=60 * 60 * 8
+        key="lab_session", value=token, httponly=True, samesite="lax", max_age=60 * 60 * 8, path="/"
     )
     return {"ok": True, "user": u}
 
 
 @app.post("/api/logout", tags=["Lab Uji Internal API"])
 def api_logout(response: Response, lab_session: Optional[str] = Cookie(default=None)):
-    if lab_session and lab_session in ACTIVE_SESSIONS:
-        ACTIVE_SESSIONS.discard(lab_session)
-    response.delete_cookie("lab_session")
+    response.delete_cookie("lab_session", path="/")
     return {"ok": True}
 
 
