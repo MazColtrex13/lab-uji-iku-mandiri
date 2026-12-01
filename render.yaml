@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: lab-uji-sumber-data-11-iku
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: PREFER_LARAGON
+        value: "false"
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        value: admin123
+      - key: API_KEY
+        value: uji-rahasia-123
+      - key: REQUIRE_API_KEY
+        value: "false"
+      - key: FEEDER_USER
+        value: admin_feeder
+      - key: FEEDER_PASS
+        value: FeederUji2026

@@ -1,0 +1,78 @@
+{
+  "source": "API Anjani (Anjungan Integritas Akademik Indonesia — Mock Feed)",
+  "endpoint": "/v1/laporan-integritas?tahun=2025",
+  "tahun_pelaporan": 2025,
+  "total_tiket_masuk": 7,
+  "data": [
+    {
+      "tiket_anjani": "ANJ-2025-001",
+      "tahun": 2025,
+      "tanggal_lapor": "2025-02-14",
+      "jenis_pelanggaran": "Plagiarisme",
+      "unit_terlapor": "Prodi S1 Manajemen",
+      "verifikator": "Komisi Etik Akademik PT",
+      "status_verifikasi": "Terverifikasi",
+      "tindak_lanjut": "Sanksi Pembinaan & Penarikan Naskah"
+    },
+    {
+      "tiket_anjani": "ANJ-2025-002",
+      "tahun": 2025,
+      "tanggal_lapor": "2025-04-03",
+      "jenis_pelanggaran": "Pelanggaran Etika Publikasi",
+      "unit_terlapor": "Prodi S1 Ilmu Keperawatan",
+      "verifikator": "Satgas Integritas Akademik",
+      "status_verifikasi": "Terverifikasi",
+      "tindak_lanjut": "Teguran Tertulis & Koreksi Authorship"
+    },
+    {
+      "tiket_anjani": "ANJ-2025-003",
+      "tahun": 2025,
+      "tanggal_lapor": "2025-05-19",
+      "jenis_pelanggaran": "Dugaan Falsifikasi Data",
+      "unit_terlapor": "Prodi S1 Teknologi Informasi",
+      "verifikator": "Komisi Etik Akademik PT",
+      "status_verifikasi": "Tidak Terbukti",
+      "tindak_lanjut": "Ditutup (Data Mentah Valid)"
+    },
+    {
+      "tiket_anjani": "ANJ-2025-004",
+      "tahun": 2025,
+      "tanggal_lapor": "2025-07-11",
+      "jenis_pelanggaran": "Dugaan Plagiarisme",
+      "unit_terlapor": "Prodi S1 Psikologi",
+      "verifikator": "Satgas Integritas Akademik",
+      "status_verifikasi": "Tidak Terbukti",
+      "tindak_lanjut": "Ditutup (Kesamaan Kutipan Resmi)"
+    },
+    {
+      "tiket_anjani": "ANJ-2025-005",
+      "tahun": 2025,
+      "tanggal_lapor": "2025-09-02",
+      "jenis_pelanggaran": "Dugaan Fabrikasi",
+      "unit_terlapor": "Prodi D3 Radiologi",
+      "verifikator": "Komisi Etik Akademik PT",
+      "status_verifikasi": "Dalam Investigasi",
+      "tindak_lanjut": "Belum Ada Keputusan Final"
+    },
+    {
+      "tiket_anjani": "ANJ-2025-006",
+      "tahun": 2025,
+      "tanggal_lapor": "2025-10-15",
+      "jenis_pelanggaran": "Plagiarisme",
+      "unit_terlapor": "Prodi S1 Manajemen",
+      "verifikator": "Sistem Anjani",
+      "status_verifikasi": "Duplikat",
+      "tindak_lanjut": "Digabung ke ANJ-2025-001"
+    },
+    {
+      "tiket_anjani": "ANJ-2025-007",
+      "tahun": 2025,
+      "tanggal_lapor": "2025-11-05",
+      "jenis_pelanggaran": "Penyalahgunaan Karya Ilmiah",
+      "unit_terlapor": "Prodi S1 Gizi",
+      "verifikator": "Satgas Integritas Akademik",
+      "status_verifikasi": "Belum Diverifikasi",
+      "tindak_lanjut": "Menunggu Bukti Pendukung"
+    }
+  ]
+}

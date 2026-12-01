@@ -1,0 +1,18 @@
+{
+  "source": "Neo Feeder PDDikti (Mock Web Service)",
+  "endpoint": "GetProfilPT",
+  "kode_pt": "051025",
+  "nama_pt": "Universitas Aisyiyah Yogyakarta (Data Uji Terintegrasi)",
+  "tahun_akademik": "2024/2025",
+  "total_program_studi": 12,
+  "jenjang_tersedia": [
+    "D3",
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "sdg_pilihan_renstra": [
+    "SDG 3",
+    "SDG 9"
+  ]
+}
