@@ -520,6 +520,122 @@ def pub_iku_agregat(x_api_key: Optional[str] = Header(default=None)):
     return load_json_file("agregat_11_iku_ringkasan.json")
 
 
+@app.get("/v1/iku/detail/{tabel}", tags=["Public REST API (SINTA / Anjani / IKU)"])
+def pub_iku_detail(tabel: str, limit: int = 200, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("agregat_iku", tabel, limit=limit)
+    return {"sumber": "Data Warehouse Agregat 11 IKU", "tabel": tabel, "total": res["total_rows"], "data": res["rows"]}
+
+
+# =============================================================================
+# ENDPOINT PUBLIK REST API UNTUK 5 SUMBER LAINNYA (SIAKAD, SIMPEG, KEUANGAN, LPPM, EXCEL)
+# Memungkinkan SELURUH 8 kartu ditarik langsung ke `157-66-9-30.sslip.io/superadmin/sumber-data`
+# =============================================================================
+@app.get("/v1/siakad/program-studi", tags=["Public REST API — Sumber 1 (SIAKAD)"])
+def pub_siakad_prodi(limit: int = 200, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("siakad", "program_studi", limit=limit)
+    return {"sumber": "SIAKAD (Sumber 1)", "tabel": "program_studi", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/siakad/mahasiswa", tags=["Public REST API — Sumber 1 (SIAKAD)"])
+def pub_siakad_mhs(limit: int = 2000, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("siakad", "mahasiswa", limit=limit)
+    return {"sumber": "SIAKAD (Sumber 1)", "tabel": "mahasiswa", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/siakad/lulusan", tags=["Public REST API — Sumber 1 (SIAKAD)"])
+def pub_siakad_lulusan(limit: int = 500, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("siakad", "lulusan_periode", limit=limit)
+    return {"sumber": "SIAKAD (Sumber 1)", "tabel": "lulusan_periode", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/simpeg/dosen", tags=["Public REST API — Sumber 2 (SIMPEG)"])
+def pub_simpeg_dosen(limit: int = 500, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("simpeg", "dosen_sdm", limit=limit)
+    return {"sumber": "SIMPEG / SDM (Sumber 2)", "tabel": "dosen_sdm", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/simpeg/rekognisi", tags=["Public REST API — Sumber 2 (SIMPEG)"])
+def pub_simpeg_rekognisi(limit: int = 500, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("simpeg", "rekognisi_internasional", limit=limit)
+    return {"sumber": "SIMPEG / SDM (Sumber 2)", "tabel": "rekognisi_internasional", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/simpeg/kebijakan", tags=["Public REST API — Sumber 2 (SIMPEG)"])
+def pub_simpeg_kebijakan(limit: int = 500, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("simpeg", "keterlibatan_kebijakan", limit=limit)
+    return {"sumber": "SIMPEG / SDM (Sumber 2)", "tabel": "keterlibatan_kebijakan", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/keuangan/pendapatan", tags=["Public REST API — Sumber 3 (Keuangan)"])
+def pub_keuangan_pendapatan(limit: int = 200, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("keuangan", "realisasi_pendapatan", limit=limit)
+    return {"sumber": "Keuangan & Audit (Sumber 3)", "tabel": "realisasi_pendapatan", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/keuangan/audit", tags=["Public REST API — Sumber 3 (Keuangan)"])
+def pub_keuangan_audit(limit: int = 100, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("keuangan", "opini_audit_keuangan", limit=limit)
+    return {"sumber": "Keuangan & Audit (Sumber 3)", "tabel": "opini_audit_keuangan", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/lppm/mbkm", tags=["Public REST API — Sumber 4 (LPPM & MBKM)"])
+def pub_lppm_mbkm(limit: int = 500, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("lppm_mbkm", "kegiatan_prestasi_mahasiswa", limit=limit)
+    return {"sumber": "LPPM, Mitra & MBKM (Sumber 4)", "tabel": "kegiatan_prestasi_mahasiswa", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/lppm/mitra", tags=["Public REST API — Sumber 4 (LPPM & MBKM)"])
+def pub_lppm_mitra(limit: int = 200, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("lppm_mbkm", "kerja_sama_mitra", limit=limit)
+    return {"sumber": "LPPM, Mitra & MBKM (Sumber 4)", "tabel": "kerja_sama_mitra", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/lppm/luaran", tags=["Public REST API — Sumber 4 (LPPM & MBKM)"])
+def pub_lppm_luaran(limit: int = 500, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("lppm_mbkm", "luaran_kerja_sama", limit=limit)
+    return {"sumber": "LPPM, Mitra & MBKM (Sumber 4)", "tabel": "luaran_kerja_sama", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/lppm/sdgs", tags=["Public REST API — Sumber 4 (LPPM & MBKM)"])
+def pub_lppm_sdgs(limit: int = 500, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = query_db_rows("lppm_mbkm", "program_tridharma_sdgs", limit=limit)
+    return {"sumber": "LPPM, Mitra & MBKM (Sumber 4)", "tabel": "program_tridharma_sdgs", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/excel/tracer-study", tags=["Public REST API — Sumber 5 (Excel)"])
+def pub_excel_tracer(limit: int = 500, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = read_excel_sheet("tracer_study_alumni.xlsx", "tracer_study_alumni", limit=limit)
+    return {"sumber": "Excel Tracer, ZI & SAKIP (Sumber 5)", "sheet": "tracer_study_alumni", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/excel/zona-integritas", tags=["Public REST API — Sumber 5 (Excel)"])
+def pub_excel_zi(limit: int = 100, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = read_excel_sheet("tata_kelola_zi_sakip.xlsx", "usulan_zona_integritas", limit=limit)
+    return {"sumber": "Excel Tracer, ZI & SAKIP (Sumber 5)", "sheet": "usulan_zona_integritas", "total": res["total_rows"], "data": res["rows"]}
+
+
+@app.get("/v1/excel/sakip", tags=["Public REST API — Sumber 5 (Excel)"])
+def pub_excel_sakip(limit: int = 100, x_api_key: Optional[str] = Header(default=None)):
+    verify_api_key(x_api_key)
+    res = read_excel_sheet("tata_kelola_zi_sakip.xlsx", "evaluasi_sakip", limit=limit)
+    return {"sumber": "Excel Tracer, ZI & SAKIP (Sumber 5)", "sheet": "evaluasi_sakip", "total": res["total_rows"], "data": res["rows"]}
+
+
 # =============================================================================
 # ENDPOINT PUBLIK: MOCK NEO FEEDER PDDIKTI (POST /ws/live2.php & GET /Get*)
 # Siap disambungkan ke `157-66-9-30.sslip.io/superadmin/sumber-data` (Neo Feeder)
